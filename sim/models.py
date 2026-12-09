@@ -105,6 +105,69 @@ def fold_pair_xml(p: BotParams = BotParams()) -> str:
 """
 
 
+FOOT_MASS = 0.008  # kg of the bot's mass that sits in the edge connector (magnet + mount)
+FOOT_WIDTH = 0.004  # m, how far the connector reaches in from the edge
+
+
+def latch_fold_xml(p: BotParams = BotParams(), gap: float = 0.0005) -> str:
+    """MJCF for the full P2 sequence: latch, fold, release.
+
+    * Bot A is a free body welded to the world (``anchor``): it stands in for a bot
+      latched into the rest of the swarm.
+    * Bot B is a free body made of two parts. Its ``foot`` is the edge connector
+      (the magnet). Its ``body`` hangs off the foot on the servo hinge.
+    * ``latch`` welds B's foot to A. It starts off; switching it on is the magnet
+      engaging, switching it off is the release.
+
+    Contact between A and B stays on, so after the release B must rest on A by
+    gravity and friction alone. ``gap`` keeps the facing edges from touching at rest.
+    """
+    h, s = p.thickness, p.side
+    body_mass = p.mass - FOOT_MASS
+    return f"""
+<mujoco model="latch_fold">
+  <compiler angle="radian"/>
+  <option timestep="0.0005" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic"/>
+  <default><geom friction="{p.friction} 0.005 0.0001" solref="0.004 1"/></default>
+  <asset>
+    <mesh name="bot_a" vertex="{_triangle_vertices(s, h, -1, 0.0)}"/>
+    <mesh name="bot_b" vertex="{_triangle_vertices(s, h, +1, -h)}"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="0.5 0.5 0.01"/>
+    <body name="bot_a" pos="{-gap} 0 0">
+      <freejoint name="bot_a"/>
+      <geom name="bot_a" type="mesh" mesh="bot_a" mass="{p.mass}" rgba="0.3 0.5 0.9 1"/>
+    </body>
+    <body name="foot" pos="0 0 {h}">
+      <freejoint name="bot_b"/>
+      <geom name="foot" type="box" pos="{FOOT_WIDTH / 2} 0 {-h / 2}"
+            size="{FOOT_WIDTH / 2} {0.4 * s} {h / 2}" mass="{FOOT_MASS}" rgba="0.2 0.2 0.2 1"/>
+      <body name="body">
+        <joint name="fold" type="hinge" axis="0 -1 0" range="0 {math.pi}" limited="true"
+               damping="{p.damping:.6f}" armature="1e-5"/>
+        <geom name="bot_b" type="mesh" mesh="bot_b" mass="{body_mass}" rgba="0.9 0.5 0.3 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- The magnet face: the connector sits against A's edge, held by the latch. -->
+    <exclude body1="bot_a" body2="foot"/>
+  </contact>
+  <equality>
+    <weld name="anchor" body1="bot_a"/>
+    <!-- Stiffer than the default (0.02 s): the default pulls only ~0.4 N near the seat,
+         less than floor friction; a small neodymium magnet pulls several N there. -->
+    <weld name="latch" body1="foot" body2="bot_a" active="false" solref="0.005 1"/>
+  </equality>
+  <actuator>
+    <position name="fold_servo" joint="fold" kp="{p.kp}" ctrlrange="0 {math.pi}"
+              forcelimited="true" forcerange="-{p.stall_torque} {p.stall_torque}"/>
+  </actuator>
+</mujoco>
+"""
+
+
 def hinge_box_xml(
     size: float = 0.08,
     thickness: float = 0.015,
