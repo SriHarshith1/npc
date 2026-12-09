@@ -12,7 +12,8 @@ Everything is proven in simulation before any hardware is bought.
 | P2 | Two-bot fold: latch, fold 180°, release | **Gate passed in MuJoCo**: 20/20 (and 50/50) randomised runs |
 | P3 | Grid sim + Gymnasium, scripted six-bot planner | **Gate passed**: 500/500 scattered starts → hexagon |
 | P4 | LLM brain + evals | Eval locked, baselines scored; LLM brain runs on a local Ollama model or Claude, tested against fakes, **not yet scored** |
-| P5+ | Autoresearch, firmware, hardware | Not started |
+| P5 | Autoresearch | Loop built and tested end to end against a fake model; ready to run overnight on your Mac |
+| P6+ | Firmware, hardware | Not started |
 
 ## First results (MuJoCo, nominal bot: 8 cm side, 15 mm thick, 60 g)
 
@@ -138,6 +139,33 @@ python -m swarm.eval --brain local --quick -v    # 10 scenarios
 python -m swarm.eval --brain local               # all 36
 ```
 
+## P5: autoresearch loop
+
+A coding agent improves `swarm/brain.py` overnight on the local model, following the
+rules in `research/program.md`. After each edit it runs one experiment:
+
+```bash
+python -m research.run_experiment -m "what changed and why"
+```
+
+The runner refuses unless `swarm/brain.py` is the only changed file. It screens on the
+7 visible quick scenarios and reverts if the score is no better. Otherwise it confirms
+on all 36 and keeps the change (one commit) only if the visible score rises. If the
+hidden held-out score falls more than 2 points while the visible one rises, it reverts
+and tells the agent to stop: the overfitting signal. Every experiment gets a line in
+`research/results.log`; held-out scores stay in `research/.heldout.json` (not committed).
+
+To run it overnight (Ollama running, `qwen3:8b` pulled):
+
+```bash
+git checkout -b autoresearch/$(date +%Y%m%d)
+python -m research.run_experiment --baseline
+claude "Read research/program.md and run the loop until I stop you."
+```
+
+In the morning: `python -m research.run_experiment --status`, read the agent's report,
+and check `research/.heldout.json` yourself.
+
 ## Run it
 
 ```bash
@@ -164,4 +192,5 @@ python -m pytest -q
 - `swarm/p3_gate.py`, `swarm/render.py`: the P3 gate and the filmstrip above
 - `swarm/brain.py`: scripted, random and LLM brains (the file autoresearch will edit)
 - `swarm/eval.py`, `evals/scenarios.json`: the locked eval
+- `research/program.md`, `research/run_experiment.py`: the autoresearch rules and runner
 - `tests/`: checks for the above
