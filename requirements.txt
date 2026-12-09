@@ -1,3 +1,5 @@
 mujoco>=3.2
 numpy
+scipy
+gymnasium
 pytest

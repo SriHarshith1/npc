@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="12" y="20" font-size="13" fill="#333">Scripted planner, 8 folds. Blue = floor, orange = on top of another bot; outlined = the bot that just moved.</text>
+<polygon points="91.5,124.7 125.5,124.7 108.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="108.5" y="118.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="125.5,124.7 142.5,95.3 108.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="125.5" y="109.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="108.5,154.2 125.5,124.7 91.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="108.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="108.5,95.3 142.5,95.3 125.5,65.8" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="125.5" y="89.5" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<polygon points="74.5,154.2 108.5,154.2 91.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="91.5" y="148.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="74.5,154.2 91.5,124.7 57.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="74.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<text x="12" y="194.72243186433548" font-size="12" fill="#333">start</text>
+<polygon points="291.5,124.7 325.5,124.7 308.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="308.5" y="118.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="325.5,124.7 342.5,95.3 308.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="325.5" y="109.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="308.5,154.2 325.5,124.7 291.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="308.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="274.5,154.2 308.5,154.2 291.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="291.5" y="148.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="274.5,154.2 291.5,124.7 257.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="274.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="329.5,120.7 346.5,91.3 312.5,91.3" fill="#e08a3c" stroke="#111" stroke-width="3"/>
+<text x="329.5" y="105.1" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<text x="212" y="194.72243186433548" font-size="12" fill="#333">1. bot 3 climbs</text>
+<polygon points="491.5,124.7 525.5,124.7 508.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="508.5" y="118.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="525.5,124.7 542.5,95.3 508.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="525.5" y="109.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="474.5,154.2 508.5,154.2 491.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="491.5" y="148.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="474.5,154.2 491.5,124.7 457.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="474.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="495.5,120.7 529.5,120.7 512.5,91.3" fill="#e08a3c" stroke="#111" stroke-width="3"/>
+<text x="512.5" y="114.9" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="529.5,120.7 546.5,91.3 512.5,91.3" fill="#e08a3c" stroke="#fff" stroke-width="1.5"/>
+<text x="529.5" y="105.1" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<text x="412" y="194.72243186433548" font-size="12" fill="#333">2. bot 2 climbs</text>
+<polygon points="691.5,124.7 725.5,124.7 708.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="708.5" y="118.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="725.5,124.7 742.5,95.3 708.5,95.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="725.5" y="109.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="691.5,124.7 708.5,95.3 674.5,95.3" fill="#4a7fd4" stroke="#111" stroke-width="3"/>
+<text x="691.5" y="109.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="674.5,154.2 708.5,154.2 691.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="691.5" y="148.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="674.5,154.2 691.5,124.7 657.5,124.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="674.5" y="138.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="729.5,120.7 746.5,91.3 712.5,91.3" fill="#e08a3c" stroke="#fff" stroke-width="1.5"/>
+<text x="729.5" y="105.1" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<text x="612" y="194.72243186433548" font-size="12" fill="#333">3. bot 2 descends</text>
+<polygon points="125.5,314.7 142.5,285.3 108.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="125.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="91.5,314.7 108.5,285.3 74.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="91.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="74.5,344.2 108.5,344.2 91.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="91.5" y="338.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="74.5,344.2 91.5,314.7 57.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="74.5" y="328.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="95.5,310.7 112.5,281.3 78.5,281.3" fill="#e08a3c" stroke="#111" stroke-width="3"/>
+<text x="95.5" y="295.1" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="129.5,310.7 146.5,281.3 112.5,281.3" fill="#e08a3c" stroke="#fff" stroke-width="1.5"/>
+<text x="129.5" y="295.1" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<text x="12" y="384.7224318643355" font-size="12" fill="#333">4. bot 0 climbs</text>
+<polygon points="257.5,314.7 291.5,314.7 274.5,285.3" fill="#4a7fd4" stroke="#111" stroke-width="3"/>
+<text x="274.5" y="308.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="325.5,314.7 342.5,285.3 308.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="325.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="291.5,314.7 308.5,285.3 274.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="291.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="274.5,344.2 308.5,344.2 291.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="291.5" y="338.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="274.5,344.2 291.5,314.7 257.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="274.5" y="328.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="329.5,310.7 346.5,281.3 312.5,281.3" fill="#e08a3c" stroke="#fff" stroke-width="1.5"/>
+<text x="329.5" y="295.1" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<text x="212" y="384.7224318643355" font-size="12" fill="#333">5. bot 0 descends</text>
+<polygon points="457.5,314.7 491.5,314.7 474.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="474.5" y="308.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="525.5,314.7 542.5,285.3 508.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="525.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="491.5,314.7 508.5,285.3 474.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="491.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="491.5,314.7 525.5,314.7 508.5,285.3" fill="#4a7fd4" stroke="#111" stroke-width="3"/>
+<text x="508.5" y="308.9" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<polygon points="474.5,344.2 508.5,344.2 491.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="491.5" y="338.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="474.5,344.2 491.5,314.7 457.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="474.5" y="328.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<text x="412" y="384.7224318643355" font-size="12" fill="#333">6. bot 3 descends</text>
+<polygon points="657.5,314.7 691.5,314.7 674.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="674.5" y="308.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="691.5,314.7 708.5,285.3 674.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="691.5" y="299.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="691.5,314.7 725.5,314.7 708.5,285.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="708.5" y="308.9" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<polygon points="674.5,344.2 708.5,344.2 691.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="691.5" y="338.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="674.5,344.2 691.5,314.7 657.5,314.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="674.5" y="328.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<polygon points="695.5,310.7 729.5,310.7 712.5,281.3" fill="#e08a3c" stroke="#111" stroke-width="3"/>
+<text x="712.5" y="304.9" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<text x="612" y="384.7224318643355" font-size="12" fill="#333">7. bot 1 climbs</text>
+<polygon points="57.5,504.7 91.5,504.7 74.5,475.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="74.5" y="498.9" font-size="11" text-anchor="middle" fill="#fff">0</text>
+<polygon points="108.5,534.2 125.5,504.7 91.5,504.7" fill="#4a7fd4" stroke="#111" stroke-width="3"/>
+<text x="108.5" y="518.5" font-size="11" text-anchor="middle" fill="#fff">1</text>
+<polygon points="91.5,504.7 108.5,475.3 74.5,475.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="91.5" y="489.1" font-size="11" text-anchor="middle" fill="#fff">2</text>
+<polygon points="91.5,504.7 125.5,504.7 108.5,475.3" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="108.5" y="498.9" font-size="11" text-anchor="middle" fill="#fff">3</text>
+<polygon points="74.5,534.2 108.5,534.2 91.5,504.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="91.5" y="528.4" font-size="11" text-anchor="middle" fill="#fff">4</text>
+<polygon points="74.5,534.2 91.5,504.7 57.5,504.7" fill="#4a7fd4" stroke="#fff" stroke-width="1.5"/>
+<text x="74.5" y="518.5" font-size="11" text-anchor="middle" fill="#fff">5</text>
+<text x="12" y="574.7224318643355" font-size="12" fill="#333">8. bot 1 descends</text>
+</svg>
