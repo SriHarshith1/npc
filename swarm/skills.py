@@ -45,8 +45,9 @@ def fold_over(world: World, bot: int, edge: int) -> SkillResult:
                 return SkillResult(False, r["error"], retryable=True)
     r = world.send(bot, {"cmd": "latch", "edge": edge})
     if not r["ok"]:
-        return SkillResult(False, r["error"], retryable=r["error"] == "no reply")
+        return SkillResult(False, r["error"], retryable=True)
     r = world.send(bot, {"cmd": "fold", "edge": edge})
+    # A dropped release leaves the edge latched; the next fold_over releases it first.
     world.send(bot, {"cmd": "release", "edge": edge})
     if not r["ok"]:
         return SkillResult(False, r["error"], retryable=True)

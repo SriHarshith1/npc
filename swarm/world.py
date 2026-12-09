@@ -123,6 +123,7 @@ def find_hexagon(occ: frozenset[Pos] | set[Pos]) -> tuple[int, int] | None:
 class GridWorld(World):
     positions: list[Pos]
     fail_rate: float = 0.0  # chance a fold slips and the bot stays put
+    drop_rate: float = 0.0  # chance a radio command is lost (nothing happens)
     dead: set[int] = field(default_factory=set)  # bots that never answer
     seed: int | None = None
     latched: list[set[int]] = field(init=False)
@@ -162,6 +163,8 @@ class GridWorld(World):
             return {"ok": False, "error": f"no bot {bot}"}
         if bot in self.dead:
             return {"ok": False, "error": "no reply"}
+        if self.rng.random() < self.drop_rate:
+            return {"ok": False, "error": "message dropped"}
         cmd, edge = command.get("cmd"), command.get("edge")
         if edge not in (0, 1, 2):
             return {"ok": False, "error": "edge must be 0, 1 or 2"}

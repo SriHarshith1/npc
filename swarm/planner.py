@@ -108,6 +108,7 @@ class Episode:
     failures: int  # fold_over calls that failed
     replans: int
     expanded: int
+    gave_up: bool = False  # the planner proved no hexagon is reachable
 
 
 def run_scripted(world: GridWorld, max_skills: int = 200) -> Episode:
@@ -121,7 +122,7 @@ def run_scripted(world: GridWorld, max_skills: int = 200) -> Episode:
         fixed = frozenset(world.positions[b] for b in dead)
         p = plan(occ, fixed)
         if p is None:
-            return Episode(False, skills, failures, replans, expanded)
+            return Episode(False, skills, failures, replans, expanded, gave_up=True)
         expanded += p.expanded
         for pos, edge in p.moves:
             bot = world.positions.index(pos)

@@ -11,7 +11,8 @@ Everything is proven in simulation before any hardware is bought.
 | P1 | One bot: triangle, hinge, 3 connectors, 60 g | Fold torque checked in MuJoCo against the MG90S |
 | P2 | Two-bot fold: latch, fold 180°, release | **Gate passed in MuJoCo**: 20/20 (and 50/50) randomised runs |
 | P3 | Grid sim + Gymnasium, scripted six-bot planner | **Gate passed**: 500/500 scattered starts → hexagon |
-| P4+ | LLM brain, evals, autoresearch, firmware, hardware | Not started |
+| P4 | LLM brain + evals | Eval locked, baselines scored; LLM brain built and tested with a fake client, **not yet scored** (needs an API key) |
+| P5+ | Autoresearch, firmware, hardware | Not started |
 
 ## First results (MuJoCo, nominal bot: 8 cm side, 15 mm thick, 60 g)
 
@@ -84,6 +85,39 @@ executor → scripted planner (weighted A* with a bot-to-cell matching heuristic
 replanning after failed folds). `HexagonEnv` wraps the same thing for Gymnasium, with
 an action mask.
 
+## P4: eval suite and brains
+
+`evals/scenarios.json` holds 36 fixed scenarios, pinned by a SHA-256 in `swarm/eval.py`;
+the eval refuses to score a suite that changed. 7 are held out, 10 form the quick suite.
+
+| Group | Scenarios | What it tests |
+| --- | --- | --- |
+| form | 12 scattered starts + a line | Planning a fold sequence to a hexagon |
+| recover | 6 with 20% fold slips, 6 with one bot that never answers | Replanning after failure |
+| noisy | 6 with 15% of radio commands lost | Coping with an unreliable link |
+| limits | 5 lopsided (not 3 up + 3 down) starts | Giving up instead of looping |
+
+Score out of 100: 60 × success + 15 × efficiency (fewest possible folds ÷ folds used)
++ 10 × (1 − invalid action rate) + 15 × recovery. LLM calls and tokens are reported
+beside it.
+
+| Brain | Visible score | Held-out score | Notes |
+| --- | --- | --- | --- |
+| Scripted planner (weighted A*) | 99.8 | 99.3 | 36/36 scenarios |
+| Random legal folds | 16.9 | 23.5 | 2/36 scenarios |
+| LLM (`claude-opus-5-5`) | not run | not run | needs `ANTHROPIC_API_KEY` |
+
+The LLM brain (`swarm/brain.py`) reads the state as JSON (bots, each bot's fixed floor
+pointing, every legal fold and where it lands) and acts through two tools, `fold_over`
+and `give_up`, in a loop capped at 40 LLM calls and 60 folds. It enables the API's
+server-side refusal fallback (`fallbacks: "default"`), so a declined turn is rerun on a
+fallback model instead of stopping the episode.
+
+**The P5 gate needs rethinking.** The scripted planner is within 1 point of the maximum
+score, so "the LLM brain beats the scripted planner" can't happen on this suite. Options:
+scenarios the planner handles badly (more bots, bots whose position is only roughly
+known), or a gate of "matches the planner while costing less than X per episode".
+
 ## Run it
 
 ```bash
@@ -91,6 +125,8 @@ pip install -r requirements.txt
 python -m sim.fold_check --trials 20
 python -m sim.p2_sequence --ramp 1.0 -v
 python -m swarm.p3_gate
+python -m swarm.eval                       # scripted + random brains
+ANTHROPIC_API_KEY=... python -m swarm.eval --brain llm --quick
 python -m swarm.render --out docs/p3_example.svg
 python -m pytest -q
 ```
@@ -106,4 +142,6 @@ python -m pytest -q
 - `swarm/planner.py`: scripted planner, scattered and line starts
 - `swarm/gym_env.py`: Gymnasium `HexagonEnv`
 - `swarm/p3_gate.py`, `swarm/render.py`: the P3 gate and the filmstrip above
+- `swarm/brain.py`: scripted, random and LLM brains (the file autoresearch will edit)
+- `swarm/eval.py`, `evals/scenarios.json`: the locked eval
 - `tests/`: checks for the above
