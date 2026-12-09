@@ -1,7 +1,9 @@
 """The locked eval: a fixed scenario suite and one score for any brain.
 
     python -m swarm.eval                         # scripted and random brains
-    python -m swarm.eval --brain llm --quick     # LLM brain on the 10-scenario quick suite
+    python -m swarm.eval --brain local --quick   # local Ollama model (qwen3:8b) on the quick suite
+    python -m swarm.eval --brain local --model qwen3:4b
+    python -m swarm.eval --brain llm --quick     # Claude (needs an API key; costs money)
     python -m swarm.eval --write-suite           # regenerate evals/scenarios.json (changes the lock)
 
 Nothing that changes the brain may edit this file or ``evals/scenarios.json``:
@@ -215,9 +217,28 @@ def evaluate(brain, suite: list[dict], quick: bool = False, log=None) -> Report:
     return report
 
 
+def _ollama_ready(url: str, model: str) -> bool:
+    """Check Ollama is up and has the model, and say how to fix it if not."""
+    import urllib.error
+    import urllib.request
+
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/api/tags", timeout=5) as r:
+            names = {m["name"] for m in json.loads(r.read()).get("models", [])}
+    except (urllib.error.URLError, OSError):
+        print(f"Ollama isn't answering at {url}. Start it with `ollama serve` (or open the Ollama app).")
+        return False
+    if model not in names and f"{model}:latest" not in names:
+        print(f"Ollama doesn't have {model}. Get it with `ollama pull {model}`.")
+        return False
+    return True
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--brain", choices=["scripted", "random", "llm", "all"], default="all")
+    ap.add_argument("--brain", choices=["scripted", "random", "local", "llm", "all"], default="all")
+    ap.add_argument("--model", help="model for --brain local or llm (defaults: qwen3:8b, claude-opus-5-5)")
+    ap.add_argument("--ollama-url", default="http://localhost:11434")
     ap.add_argument("--quick", action="store_true", help="the 10-scenario screening suite")
     ap.add_argument("--write-suite", action="store_true", help="regenerate the scenario file and print its hash")
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -230,14 +251,21 @@ def main() -> None:
         print(f"wrote {len(suite)} scenarios; SUITE_SHA256 = {hashlib.sha256(_canonical(suite).encode()).hexdigest()}")
         return
 
-    from swarm.brain import LLMBrain, RandomBrain, ScriptedBrain
+    from swarm.brain import LLMBrain, LocalBrain, RandomBrain, ScriptedBrain
 
     suite = load_suite()
     names = ["scripted", "random", "llm"] if args.brain == "all" else [args.brain]
     for name in names:
         if name == "llm" and args.brain == "all":
             continue  # costs money: only on request
-        brain = {"scripted": ScriptedBrain, "random": RandomBrain, "llm": LLMBrain}[name]()
+        if name == "local":
+            if not _ollama_ready(args.ollama_url, args.model or "qwen3:8b"):
+                return
+            brain = LocalBrain(**({"model": args.model} if args.model else {}), url=args.ollama_url)
+        elif name == "llm":
+            brain = LLMBrain(**({"model": args.model} if args.model else {}))
+        else:
+            brain = {"scripted": ScriptedBrain, "random": RandomBrain}[name]()
         log = (lambda r: print(f"    {r.name:22s} {'ok ' if r.success else 'FAIL'} folds {r.folds} "
                                 f"calls {r.calls} invalid {r.invalid}")) if args.verbose else None
         rep = evaluate(brain, suite, quick=args.quick, log=log)

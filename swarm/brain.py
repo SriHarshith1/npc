@@ -126,68 +126,192 @@ def describe_state(world: GridWorld) -> str:
     return json.dumps({"bots": bots, "legal_folds": legal, "hexagon_formed": state["hexagon"] is not None})
 
 
-class LLMBrain:
-    name = "llm"
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    input: dict
 
-    def __init__(self, client=None, model: str = MODEL, effort: str = "medium", max_llm_calls: int = 40):
+
+@dataclass
+class Turn:
+    """One model reply, in a backend-neutral shape."""
+
+    calls: list[ToolCall]
+    refused: bool = False
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+class AnthropicBackend:
+    """Claude through the Messages API."""
+
+    def __init__(self, client=None, model: str = MODEL, effort: str = "medium"):
         if client is None:
             import anthropic
 
             client = anthropic.Anthropic()
-        self.client = client
-        self.model = model
-        self.effort = effort
-        self.max_llm_calls = max_llm_calls
+        self.client, self.model, self.effort = client, model, effort
+        self.messages: list = []
 
-    def _create(self, messages: list) -> object:
-        return self.client.beta.messages.create(
+    def start(self, text: str) -> None:
+        self.messages = [{"role": "user", "content": text}]
+
+    def step(self) -> Turn:
+        response = self.client.beta.messages.create(
             model=self.model,
             max_tokens=16000,
             system=SYSTEM_PROMPT,
             tools=TOOLS,
-            messages=messages,
+            messages=self.messages,
             output_config={"effort": self.effort},
             # If a safety classifier declines a turn, the API reruns it on a fallback model.
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         )
+        self.messages.append({"role": "assistant", "content": response.content})
+        calls = [ToolCall(b.id, b.name, dict(b.input)) for b in response.content if b.type == "tool_use"]
+        return Turn(calls, response.stop_reason == "refusal",
+                    response.usage.input_tokens, response.usage.output_tokens)
+
+    def results(self, results: list[tuple[ToolCall, str, bool]]) -> None:
+        self.messages.append({"role": "user", "content": [
+            {"type": "tool_result", "tool_use_id": c.id, "content": text, "is_error": err} for c, text, err in results
+        ]})
+
+    def nudge(self, text: str) -> None:
+        self.messages.append({"role": "user", "content": text})
+
+
+LOCAL_MODEL = "qwen3:8b"  # fits a 16 GB Mac; qwen4 (35B-A3B, ~37 GB) needs 48 GB or more
+
+
+class OllamaBackend:
+    """A local model served by Ollama (https://ollama.com), through its /api/chat endpoint.
+
+    Small models lose track in long histories, so only the first message and the last
+    ``memory_turns`` exchanges are sent; every tool result carries the full state anyway.
+    """
+
+    def __init__(self, model: str = LOCAL_MODEL, url: str = "http://localhost:11434",
+                 memory_turns: int = 4, seed: int = 0, timeout: float = 300.0):
+        self.model, self.url, self.memory_turns, self.seed, self.timeout = model, url.rstrip("/"), memory_turns, seed, timeout
+        self.messages: list = []
+        self.n = 0
+
+    def start(self, text: str) -> None:
+        self.messages = [{"role": "user", "content": text}]
+
+    def _window(self) -> list:
+        # Cut only at an assistant message, so every tool result keeps the call it answers.
+        starts = [i for i, m in enumerate(self.messages) if m["role"] == "assistant"]
+        keep = starts[-self.memory_turns:] if self.memory_turns else []
+        tail = self.messages[keep[0]:] if keep else self.messages[1:]
+        return [{"role": "system", "content": SYSTEM_PROMPT}, self.messages[0], *tail]
+
+    def step(self) -> Turn:
+        import urllib.request
+
+        body = {
+            "model": self.model,
+            "messages": self._window(),
+            "tools": [{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                                        "parameters": t["input_schema"]}} for t in TOOLS],
+            "stream": False,
+            "options": {"temperature": 0, "seed": self.seed, "num_ctx": 16384},
+        }
+        req = urllib.request.Request(self.url + "/api/chat", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            data = json.loads(r.read())
+        msg = data.get("message", {})
+        self.messages.append({k: v for k, v in msg.items() if k in ("role", "content", "tool_calls")})
+        calls = []
+        for tc in msg.get("tool_calls") or []:
+            fn = tc.get("function", {})
+            args = fn.get("arguments", {})
+            if isinstance(args, str):  # some models return arguments as a JSON string
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {}
+            self.n += 1
+            calls.append(ToolCall(f"call{self.n}", fn.get("name", ""), args if isinstance(args, dict) else {}))
+        return Turn(calls, False, data.get("prompt_eval_count", 0), data.get("eval_count", 0))
+
+    def results(self, results: list[tuple[ToolCall, str, bool]]) -> None:
+        for c, text, err in results:
+            self.messages.append({"role": "tool", "tool_name": c.name, "content": ("ERROR: " if err else "") + text})
+
+    def nudge(self, text: str) -> None:
+        self.messages.append({"role": "user", "content": text})
+
+
+def _as_int(v):
+    """Accept 3, 3.0 and "3" from models that are loose with types; None otherwise."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return int(f) if f == int(f) else None
+
+
+class LLMBrain:
+    """A model picks each fold through tool calls. The loop is the same for every backend."""
+
+    name = "llm"
+
+    def __init__(self, client=None, model: str = MODEL, effort: str = "medium", max_llm_calls: int = 40,
+                 backend=None):
+        self.backend = backend or AnthropicBackend(client, model, effort)
+        self.max_llm_calls = max_llm_calls
 
     def run(self, world: GridWorld, max_skills: int = 60) -> BrainResult:
         result = BrainResult()
         skills = 0
-        messages = [{"role": "user", "content": "Current state:\n" + describe_state(world)}]
+        self.backend.start("Current state:\n" + describe_state(world))
         while result.llm_calls < self.max_llm_calls and skills < max_skills:
-            response = self._create(messages)
+            turn = self.backend.step()
             result.llm_calls += 1
-            result.input_tokens += response.usage.input_tokens
-            result.output_tokens += response.usage.output_tokens
-            messages.append({"role": "assistant", "content": response.content})
-            if response.stop_reason == "refusal":
+            result.input_tokens += turn.input_tokens
+            result.output_tokens += turn.output_tokens
+            if turn.refused:
                 result.reason = "model refused"
                 break
-            calls = [b for b in response.content if b.type == "tool_use"]
-            if not calls:
+            if not turn.calls:
                 if world.get_state()["hexagon"]:
                     break
-                messages.append({"role": "user", "content": "The hexagon is not formed yet. Call fold_over or give_up."})
+                self.backend.nudge("The hexagon is not formed yet. Call fold_over, or give_up if it is impossible.\n"
+                                   "State:\n" + describe_state(world))
                 continue
-            tool_results = []
-            for call in calls:
+            out = []
+            for call in turn.calls:
                 if call.name == "give_up":
                     result.gave_up = True
                     result.reason = str(call.input.get("reason", ""))
-                    tool_results.append({"type": "tool_result", "tool_use_id": call.id, "content": "Noted."})
+                    out.append((call, "Noted.", False))
                     continue
-                bot, edge = call.input.get("bot"), call.input.get("edge")
-                if not isinstance(bot, int) or not isinstance(edge, int):
-                    tool_results.append({"type": "tool_result", "tool_use_id": call.id, "is_error": True,
-                                         "content": "bot and edge must be integers"})
+                if call.name != "fold_over":
+                    out.append((call, f"Unknown tool {call.name!r}. Use fold_over or give_up.", True))
+                    continue
+                bot, edge = _as_int(call.input.get("bot")), _as_int(call.input.get("edge"))
+                if bot is None or edge is None:
+                    out.append((call, "bot and edge must be integers", True))
                     continue
                 skills += 1
                 r = fold_over(world, bot, edge)
-                text = ("ok" if r.ok else f"failed: {r.error}") + "\nState:\n" + describe_state(world)
-                tool_results.append({"type": "tool_result", "tool_use_id": call.id, "content": text, "is_error": not r.ok})
-            messages.append({"role": "user", "content": tool_results})
+                out.append((call, ("ok" if r.ok else f"failed: {r.error}") + "\nState:\n" + describe_state(world),
+                            not r.ok))
+            self.backend.results(out)
             if result.gave_up or world.get_state()["hexagon"]:
                 break
         return result
+
+
+class LocalBrain(LLMBrain):
+    """The LLM brain on a local Ollama model: free to run, so autoresearch uses it."""
+
+    name = "local"
+
+    def __init__(self, model: str = LOCAL_MODEL, url: str = "http://localhost:11434", max_llm_calls: int = 40, **kw):
+        super().__init__(backend=OllamaBackend(model, url, **kw), max_llm_calls=max_llm_calls)

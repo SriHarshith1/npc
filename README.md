@@ -11,7 +11,7 @@ Everything is proven in simulation before any hardware is bought.
 | P1 | One bot: triangle, hinge, 3 connectors, 60 g | Fold torque checked in MuJoCo against the MG90S |
 | P2 | Two-bot fold: latch, fold 180°, release | **Gate passed in MuJoCo**: 20/20 (and 50/50) randomised runs |
 | P3 | Grid sim + Gymnasium, scripted six-bot planner | **Gate passed**: 500/500 scattered starts → hexagon |
-| P4 | LLM brain + evals | Eval locked, baselines scored; LLM brain built and tested with a fake client, **not yet scored** (needs an API key) |
+| P4 | LLM brain + evals | Eval locked, baselines scored; LLM brain runs on a local Ollama model or Claude, tested against fakes, **not yet scored** |
 | P5+ | Autoresearch, firmware, hardware | Not started |
 
 ## First results (MuJoCo, nominal bot: 8 cm side, 15 mm thick, 60 g)
@@ -105,7 +105,8 @@ beside it.
 | --- | --- | --- | --- |
 | Scripted planner (weighted A*) | 99.8 | 99.3 | 36/36 scenarios |
 | Random legal folds | 16.9 | 23.5 | 2/36 scenarios |
-| LLM (`claude-opus-5-5`) | not run | not run | needs `ANTHROPIC_API_KEY` |
+| Local LLM (`qwen3:8b` via Ollama) | not run | not run | run on your Mac (below) |
+| Claude (`claude-opus-5-5`) | not run | not run | needs an API key; for re-scoring the best brain |
 
 The LLM brain (`swarm/brain.py`) reads the state as JSON (bots, each bot's fixed floor
 pointing, every legal fold and where it lands) and acts through two tools, `fold_over`
@@ -117,6 +118,25 @@ fallback model instead of stopping the episode.
 score, so "the LLM brain beats the scripted planner" can't happen on this suite. Options:
 scenarios the planner handles badly (more bots, bots whose position is only roughly
 known), or a gate of "matches the planner while costing less than X per episode".
+
+### Running the brain on a local model
+
+The brain loop is shared; a backend talks to the model. `OllamaBackend` uses Ollama's
+`/api/chat` with temperature 0 and a fixed seed, and sends only the first state and
+the last 4 exchanges, since small models lose track in long histories (each tool
+result already carries the full state).
+
+On a 16 GB Mac, use `qwen3:8b` (about 5 GB). Qwen 4 so far comes only as 35B-A3B,
+about 37 GB at 4-bit, which needs a 48 GB+ machine; switch with `--model` when a
+smaller one is out.
+
+```bash
+brew install ollama        # or the app from ollama.com
+ollama serve &             # skip if the app is running
+ollama pull qwen3:8b
+python -m swarm.eval --brain local --quick -v    # 10 scenarios
+python -m swarm.eval --brain local               # all 36
+```
 
 ## Run it
 

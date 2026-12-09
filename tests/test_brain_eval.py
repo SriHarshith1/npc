@@ -87,3 +87,63 @@ def test_llm_brain_scores_with_fake_client_on_form_scenarios():
     suite = [s for s in ev.load_suite() if s["group"] == "form"][:3]
     rep = ev.evaluate(LLMBrain(client=FakeClient()), suite)
     assert all(r.success for r in rep.records) and rep.records[0].llm_calls > 0
+
+
+# ---------------------------------------------------------------- local (Ollama) backend
+
+
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from swarm.brain import LocalBrain
+
+
+def _fake_ollama(log):
+    """A tiny HTTP server that answers /api/chat like Ollama, replaying the planner's moves."""
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            log.append(body)
+            last = body["messages"][-1]["content"]
+            state = json.loads(last.split("tate:\n", 1)[-1])
+            occ = frozenset((tuple(b["cell"]), b["level"]) for b in state["bots"])
+            p = plan(occ)
+            pos, edge = p.moves[0]
+            bot = [(tuple(b["cell"]), b["level"]) for b in state["bots"]].index(pos)
+            # Loose types on purpose: some local models send numbers as strings.
+            reply = {"message": {"role": "assistant", "content": "",
+                                 "tool_calls": [{"function": {"name": "fold_over",
+                                                              "arguments": {"bot": str(bot), "edge": edge}}}]},
+                     "prompt_eval_count": 50, "eval_count": 5}
+            out = json.dumps(reply).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+def test_local_brain_talks_to_ollama_api():
+    log = []
+    srv = _fake_ollama(log)
+    try:
+        w = _world()
+        r = LocalBrain(url=f"http://127.0.0.1:{srv.server_port}", memory_turns=2).run(w)
+    finally:
+        srv.shutdown()
+    assert w.get_state()["hexagon"] and r.llm_calls == len(log) and r.input_tokens == 50 * r.llm_calls
+    first = log[0]
+    assert first["model"] == "qwen3:8b" and first["stream"] is False
+    assert first["messages"][0]["role"] == "system"
+    assert {t["function"]["name"] for t in first["tools"]} == {"fold_over", "give_up"}
+    # The window keeps the system prompt, the first state, and at most 2 recent exchanges.
+    assert all(sum(m["role"] == "assistant" for m in b["messages"]) <= 2 for b in log)
+    assert log[-1]["messages"][-1]["role"] == "tool"
