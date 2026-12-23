@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
     const seen = async () => (await page.innerText('body')).replace(/₹\s+/g, '₹');
 
     const text = await seen();
-    for (const want of ['2,348.50', '1,659.50', '499.00', '150.00', '40.00', '6,561.00', '300.00', '25,000.00', '500.00', '7,800.00'])
+    for (const want of ['3,043.00', '1,659.50', '644.50', '350.00', '150.00', '239.00', '6,561.00', '2,300.00', '25,000.00', '850.00', '7,800.00'])
       if (!text.toLowerCase().includes(want.toLowerCase())) problems.push('missing ' + want);
     const search = page.locator('input').first();
     for (const q of ['tobox', 'gokhana']) {

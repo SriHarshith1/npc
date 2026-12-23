@@ -148,3 +148,38 @@ Date: 2026-12-12 20:45 IST
 Message id: m21
 
 Dear Customer, Rs.220.00 has been debited from account 1234 to VPA swiggy@bank on 12-12-26. Your UPI transaction reference number is 100000000021.
+
+## Alert 22
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-13 18:10 IST
+Message id: m22
+
+Dear Customer, Greetings from HDFC Bank! Rs.199.00 is debited from your account ending 1234 towards VPA ******.rzp@bank (cafesynk) on 13-12-26. UPI transaction reference no.: 100000000022.
+
+## Alert 23
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-13 20:30 IST
+Message id: m23
+
+Dear Customer, Greetings from HDFC Bank! Rs.145.50 is debited from your account ending 1234 towards VPA ******.cf@bank (CTRLX TECHNOLOGIES PRIVATE LIMITED) on 13-12-26. UPI transaction reference no.: 100000000023.
+
+## Alert 24
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-14 09:00 IST
+Message id: m24
+
+Dear Customer, Greetings from HDFC Bank! We're writing to inform you that Rs.2000.00 has been successfully credited to your HDFC Bank account ending in 1234. Transaction Details: a. Date: 14-12-26 b. Sender: slice (VPA: ******row@bank) c. UPI Reference No.: 100000000024
+
+## Alert 25
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-14 09:30 IST
+Message id: m25
+
+Dear Customer, Greetings from HDFC Bank! Rs.350.00 is debited from your account ending 1234 towards VPA ******payu@bank (lazypay) on 14-12-26. UPI transaction reference no.: 100000000025.
+
+## Alert 26
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-15 09:45 IST
+Message id: m26
+
+Dear Customer, Greetings from HDFC Bank! We're writing to inform you that Rs.350.00 has been successfully credited to your HDFC Bank account ending in 1234. Transaction Details: a. Date: 15-12-26 b. Sender: lazypay (VPA: ******payu@bank) c. UPI Reference No.: 100000000026

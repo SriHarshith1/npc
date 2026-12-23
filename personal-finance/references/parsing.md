@@ -38,7 +38,7 @@ Keep debits, card spends, credits and refunds. Drop OTPs, declined or failed pay
 - **Only a UPI ID, no name:** put the UPI ID in `raw` and try the merchant rules on the part before `@`. `swiggy@bank` is Swiggy. If nothing matches, `name` is `Unknown` and `category` is `Review`.
 - **No payee at all:** "you" and "your account" are not payees. Set `raw` to `""`, `name` to `Unknown` and `category` to `Review`. Keep the row.
 - **Own money:** transfers between the user's own accounts are `Transfer`. So is paying a credit card bill, from either side, named `Card bill payment`. This includes a bill payment app or BBPS when the alert mentions a card.
-- **Money in:** the first that fits. A refund or reversal is `Refund`. A card bill payment, the user's own account or a person is `Transfer`. Anything else is `Income`.
+- **Money in:** the first that fits. A refund or reversal is `Refund`. If a merchant or pay-later app sends back the same amount the user paid it within the last few days, that is a `Refund` too. A card bill payment, a loan, the user's own account or a person is `Transfer`. Anything else is `Income`.
 - **Other currencies:** use the rupee amount if the alert gives one. If not, leave it out of the rows and report it separately, such as "USD 20.00 at OpenAI, not in the total". Never convert it or copy the number as rupees.
 - **Everything else:** name and category come from the merchant rules.
 
