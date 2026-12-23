@@ -1,0 +1,11 @@
+[
+  {"id": "100000000009", "date": "2026-12-01", "amount": 25000, "dir": "in", "raw": "ACME PAYROLL", "name": "Acme Payroll", "category": "Income", "account": "HDFC 1234"},
+  {"id": "100000000001", "date": "2026-12-05", "amount": 279, "dir": "out", "raw": "TOBOX VENTURES PRIVATE LIMITED", "name": "GoKhana", "category": "Food", "account": "HDFC 1234"},
+  {"id": "100000000003", "date": "2026-12-06", "amount": 20, "dir": "out", "raw": "PIXEL GAMING HUB", "name": "Pixel Gaming Hub", "category": "Other", "account": "HDFC 1234"},
+  {"id": "100000000004", "date": "2026-12-06", "amount": 20, "dir": "out", "raw": "PIXEL GAMING HUB", "name": "Pixel Gaming Hub", "category": "Other", "account": "HDFC 1234"},
+  {"id": "100000000007", "date": "2026-12-07", "amount": 7800, "dir": "out", "raw": "", "name": "Unknown", "category": "Review", "account": "HDFC 1234"},
+  {"id": "100000000008", "date": "2026-12-08", "amount": 500, "dir": "out", "raw": "ASHA KULKARNI", "name": "Asha Kulkarni", "category": "Transfer", "account": "HDFC 1234"},
+  {"id": "100000000010", "date": "2026-12-09", "amount": 350, "dir": "in", "raw": "SWIGGY", "name": "Swiggy", "category": "Refund", "account": "HDFC 1234"},
+  {"id": "m11", "date": "2026-12-09", "amount": 1249.5, "dir": "out", "raw": "BLINKIT", "name": "Blinkit", "category": "Groceries", "account": "HDFC 5678"},
+  {"id": "100000000013", "date": "2026-12-10", "amount": 4000, "dir": "out", "raw": "credit card bill payment", "name": "Card bill payment", "category": "Transfer", "account": "HDFC 1234"}
+]

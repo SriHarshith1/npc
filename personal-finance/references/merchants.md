@@ -1,0 +1,35 @@
+# Merchant rules
+
+Use the first rule that matches the payee. Ignore upper and lower case. The user's saved merchants, if there are any, come before all of these.
+
+## 1. Known merchants
+
+`match` is a piece of the name the bank shows.
+
+| match | name | category |
+|---|---|---|
+| tobox ventures | GoKhana | Food |
+
+## 2. Keywords
+
+A keyword matches the start of any word in the payee, so `cafe` matches "cafesynk". Keep the payee as the name, in normal capitals.
+
+These match whole words only, singular or plural, so that "Chaitanya" is not `chai`: chai, dosa, mess, ola, cab, metro, jio, rent, gas, water, simpl, mall, store, hotel.
+
+| category | keywords |
+|---|---|
+| Food | zomato, swiggy, cafe, coffee, restaurant, pizza, burger, burrito, biryani, dosa, chai, bakery, bakers, kitchen, kfc, mcdonald, domino, starbucks, subway, eatclub, panipuri, chaat, juice, sweets, canteen, mess, darshini, tiffin, dhaba, hotel |
+| Groceries | blinkit, zepto, instamart, bigbasket, dmart, grocery, supermarket, milk, dairy, fruits, vegetables, kirana, provision |
+| Movies | pvr, inox, cinema, bookmyshow, cinepolis |
+| Travel | uber, ola, rapido, metro, irctc, indigo, airlines, petrol, fuel, fastag, railway, cab, parking |
+| Bills | electricity, broadband, airtel, jio, vodafone, insurance, recharge, bharat connect, bbps, lazypay, simpl, rent, gas, water |
+| Shopping | amazon, flipkart, myntra, nykaa, ikea, ajio, mall, store |
+| Subscriptions | netflix, spotify, apple.com, youtube, hotstar, prime video, fancode, sonyliv, zee5, openai, chatgpt, claude, anthropic |
+| Health | pharmacy, pharma, hospital, clinic, apollo, medical, chemist, dental, diagnostic, 1mg |
+| Other | gaming, dry clean, laundry, salon, xerox, print |
+
+## 3. No match
+
+- A person's name with no business word in it: `Transfer`.
+- A business you cannot place: `Other`.
+- Codes and fragments that could be either: `Review`. Keep this for real doubt only.
