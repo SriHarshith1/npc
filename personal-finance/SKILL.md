@@ -29,7 +29,9 @@ If there is no mail tool, ask the user to paste or upload their alerts, and carr
 
 Follow `references/parsing.md` exactly. It has the row format, what to skip and how to avoid counting a payment twice.
 
-This step suits a small, cheap model. If you can hand work to one, send it batches of about 25 alerts with `references/parsing.md` and `references/merchants.md`, and ask for the JSON rows back. Remove duplicate reference numbers again after joining the batches. Otherwise do it yourself.
+**In Claude Code**, do not read alerts or add anything up yourself. Run `python3 -I scripts/report.py`, do what its last line asks, and run it again until it prints `REPORT`. It reads the mail results from the session log, covers steps 2 and 3, and gives the same answer every time. `--payday 30` starts from the last 30th, `--notes FILE` adds the user's merchants in the step 4 format, and `--json` prints the rows for a view.
+
+Anywhere else, this step suits a small, cheap model. If you can hand work to one, send it batches of about 25 alerts with `references/parsing.md` and `references/merchants.md`, and ask for the JSON rows back. Remove duplicate reference numbers again after joining the batches. Otherwise do it yourself.
 
 ## 3. Work out each merchant
 
@@ -90,5 +92,5 @@ Say at most three things after the view:
 | App | Mail and drive | Small model for step 2 | Showing the view |
 |---|---|---|---|
 | Claude chat | Gmail and Drive connectors | None. The user can pick Haiku for the whole chat | Inline widget (`show_widget`) |
-| Claude Code | Gmail and Drive connectors | Subagent with `model: haiku` | Inline widget if there is one, otherwise a Markdown table |
+| Claude Code | Gmail and Drive connectors | `scripts/report.py`, no model needed | Inline widget if there is one, otherwise a Markdown table |
 | Others | Any mail tool, or pasted alerts | Its own small model, if it has subagents | Its own inline UI, otherwise a Markdown table |
