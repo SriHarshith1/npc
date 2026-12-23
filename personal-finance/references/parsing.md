@@ -16,7 +16,7 @@ A JSON array of:
 - `dir`: `out` for money spent or sent, `in` for money received.
 - `raw`: the payee exactly as the bank wrote it. `name`: the real merchant, in normal capitals.
 - `account`: bank and last 4 digits.
-- `category`: one of these, spelled exactly: Food, Groceries, Movies, Travel, Shopping, Bills, Subscriptions, Health or Other. Outside spending: Transfer, Income, Refund, Review.
+- `category`: one of these, spelled exactly: Food, Groceries, Gaming, Movies, Travel, Shopping, Bills, Subscriptions, Health or Other. Outside spending: Transfer, Income, Refund, Review.
 
 ## 1. Is it from a bank?
 

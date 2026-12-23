@@ -15,7 +15,7 @@
   {"id": "100000000018", "date": "2026-12-11", "amount": 60, "dir": "out", "raw": "SALONI SHARMA", "name": "Saloni Sharma", "category": "Transfer", "account": "HDFC 1234"},
   {"id": "100000000019", "date": "2026-12-12", "amount": 410, "dir": "out", "raw": "SWIGGY INSTAMART", "name": "Swiggy Instamart", "category": "Groceries", "account": "HDFC 1234"},
   {"id": "100000000021", "date": "2026-12-12", "amount": 220, "dir": "out", "raw": "swiggy@bank", "name": "Swiggy", "category": "Food", "account": "HDFC 1234"},
-  {"id": "100000000022", "date": "2026-12-13", "amount": 199, "dir": "out", "raw": "cafesynk", "name": "CafeSynk (gaming café)", "category": "Other", "account": "HDFC 1234"},
+  {"id": "100000000022", "date": "2026-12-13", "amount": 199, "dir": "out", "raw": "cafesynk", "name": "CafeSynk (gaming café)", "category": "Gaming", "account": "HDFC 1234"},
   {"id": "100000000023", "date": "2026-12-13", "amount": 145.5, "dir": "out", "raw": "CTRLX TECHNOLOGIES PRIVATE LIMITED", "name": "Ownly", "category": "Food", "account": "HDFC 1234"},
   {"id": "100000000024", "date": "2026-12-14", "amount": 2000, "dir": "in", "raw": "slice", "name": "Slice loan", "category": "Transfer", "account": "HDFC 1234"},
   {"id": "100000000025", "date": "2026-12-14", "amount": 350, "dir": "out", "raw": "lazypay", "name": "LazyPay", "category": "Bills", "account": "HDFC 1234"},

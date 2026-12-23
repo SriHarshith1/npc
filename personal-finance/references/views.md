@@ -29,7 +29,7 @@ From top to bottom, readable at phone width:
 
 If a widget can send a message to the chat (in Claude, usually `sendPrompt(text)`; check the widget guidance), use it so that the user never has to type:
 
-- Each Review payment gets one button for each of these, and no others: Food, Groceries, Movies, Travel, Shopping, Bills, Subscriptions, Health, Other, Transfer. Tapping Shopping sends "The ₹7,800.00 payment on 7 December is Shopping".
+- Each Review payment gets one button for each of these, and no others: Food, Groceries, Gaming, Movies, Travel, Shopping, Bills, Subscriptions, Health, Other, Transfer. Tapping Shopping sends "The ₹7,800.00 payment on 7 December is Shopping".
 - Tapping a payment opens a "Rename" button under it. Keep it hidden until then, and leave it off payments to people. It sends "What is TOBOX VENTURES PRIVATE LIMITED? Let me correct it".
 
 If it cannot, leave the buttons out and ask in the reply. Never show a button that does nothing.

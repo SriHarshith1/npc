@@ -10,7 +10,7 @@ Use the first rule that matches the payee. Ignore upper and lower case. The user
 |---|---|---|
 | tobox ventures | GoKhana | Food |
 | swiggy instamart | Swiggy Instamart | Groceries |
-| cafesynk | CafeSynk (gaming café) | Other |
+| cafesynk | CafeSynk (gaming café) | Gaming |
 | ctrlx | Ownly | Food |
 | edunetwork | RentoMojo | Bills |
 | daalchini | Daalchini | Food |
@@ -41,13 +41,14 @@ If several keywords match, use the most specific one. `mall`, `store` and `hotel
 |---|---|
 | Food | zomato, swiggy, cafe, coffee, restaurant, pizza, burger, burrito, biryani, dosa, chai, bakery, bakers, kitchen, kfc, mcdonald, domino, starbucks, subway, eatclub, kabab, kebab, panipuri, chaat, juice, sweets, canteen, mess, darshini, tiffin, dhaba, hotel |
 | Groceries | blinkit, zepto, instamart, bigbasket, dmart, grocery, supermarket, milk, dairy, fruits, vegetables, kirana, provision |
+| Gaming | gaming, game zone, esports, playstation, steam, xbox, nintendo |
 | Movies | pvr, inox, cinema, bookmyshow, cinepolis |
 | Travel | uber, ola, rapido, metro, irctc, indigo, airlines, petrol, fuel, fastag, railway, cab, parking |
 | Bills | electricity, broadband, airtel, jio, vodafone, insurance, recharge, bharat connect, bbps, simpl, rent, gas, water |
 | Shopping | amazon, flipkart, myntra, nykaa, ikea, ajio, mall, store |
 | Subscriptions | netflix, spotify, apple.com, youtube, hotstar, prime video, fancode, sonyliv, zee5, openai, chatgpt, claude, anthropic |
 | Health | pharmacy, pharma, hospital, clinic, apollo, medical, chemist, dental, diagnostic, 1mg |
-| Other | gaming, dry clean, laundry, salon, xerox, print |
+| Other | dry clean, laundry, salon, xerox, print |
 
 ## 3. No match
 

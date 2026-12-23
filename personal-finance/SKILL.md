@@ -37,7 +37,7 @@ Use the first one that gives an answer:
 
 1. The user's saved merchants.
 2. `references/merchants.md`: known merchants, then keywords.
-3. A person's name with no business word in it: category `Transfer`, with their name kept as `name`. Do not look it up.
+3. A person's name with no business word in it: category `Transfer`, with their name kept as `name`. Do not look it up. If the user says one is rent, name it `Rent` and use `Bills`. A deposit or advance they expect back stays `Transfer`.
 4. A business you do not recognise: search the web for its name. Company names on statements often hide a brand, as Tobox Ventures does GoKhana. Use the brand as `name` and pick the category from what it sells.
 5. A business that is still unclear: `Other`. A code or fragment that could be anything: `Review`.
 
@@ -82,7 +82,7 @@ Spending leaves out Transfer, Income, Refund and Review. The rows are private: n
 Say at most three things after the view:
 
 1. What was spent, and over which dates.
-2. Anything in Review, as one question ("What was the ₹7,800 payment on 7 December?"), and any payment in another currency that is not in the total.
+2. Any payment to a person of ₹5,000 or more that could be rent, as a question. Anything in Review, as one question ("What was the ₹7,800 payment on 7 December?"), and any payment in another currency that is not in the total.
 3. Merchants you worked out or saved this time.
 
 ## On each app
