@@ -30,6 +30,6 @@ These match whole words only, singular or plural, so that "Chaitanya" is not `ch
 
 ## 3. No match
 
-- A person's name with no business word in it: `Transfer`.
+- A person's name with no business word in it: `Transfer`. Keep their name as the name.
 - A business you cannot place: `Other`.
 - Codes and fragments that could be either: `Review`. Keep this for real doubt only.
