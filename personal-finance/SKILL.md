@@ -19,7 +19,7 @@ Turn bank alert emails into a clear picture of spending. Amounts are Indian rupe
 
 1. Load the saved merchants first (step 4), so you know both names for every merchant.
 2. Use the period the user asked for. Default to the current month.
-3. Search mail from the bank domains in `references/parsing.md`, and follow every page of results. If the user asks about one merchant, search for every name you know for it: for GoKhana, also `tobox ventures`.
+3. Search mail from the bank domains in `references/parsing.md`, and follow every page of results. If several mailboxes are connected, search all of them. If the user asks about one merchant, search for every name you know for it: for GoKhana, also `tobox ventures`.
 4. Mail apps group many alerts into one thread and preview only a few. If a thread has more messages than you were shown, open the whole thread. Also open it when a preview does not show amount, payee and date.
 5. **No bank alerts found?** Say which mailbox you searched and that it has no bank alerts for that period. Ask whether alerts go to another address. Do not report ₹0 spent.
 
