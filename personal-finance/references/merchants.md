@@ -9,12 +9,19 @@ Use the first rule that matches the payee. Ignore upper and lower case. The user
 | match | name | category |
 |---|---|---|
 | tobox ventures | GoKhana | Food |
+| swiggy instamart | Swiggy Instamart | Groceries |
+| dreamplug | Card bill payment | Transfer |
+| cred club | Card bill payment | Transfer |
+
+CRED is an app for paying card bills. A payee that is exactly `CRED` is also `Card bill payment`, Transfer.
 
 ## 2. Keywords
 
 A keyword matches the start of any word in the payee, so `cafe` matches "cafesynk". Keep the payee as the name, in normal capitals.
 
-These match whole words only, singular or plural, so that "Chaitanya" is not `chai`: chai, dosa, mess, ola, cab, metro, jio, rent, gas, water, simpl, mall, store, hotel.
+These match whole words only, singular or plural, so that "Chaitanya" is not `chai` and "Saloni" is not `salon`: chai, dosa, mess, ola, uber, cab, metro, jio, rent, gas, water, milk, simpl, salon, mall, store, hotel.
+
+If several keywords match, use the most specific one. `mall`, `store` and `hotel` count only when nothing else matches, so "Apollo Medical Store" is Health.
 
 | category | keywords |
 |---|---|

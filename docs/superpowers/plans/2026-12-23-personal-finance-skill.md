@@ -10,6 +10,11 @@
 
 **Spec:** the section below (there is no separate spec file).
 
+> **Changed during the build (2026-12-23). This overrides the tasks below.**
+> - The user wants the view generated inside the chat window, not a page file. `assets/view.html` and `view.test.js` are gone. `references/views.md` tells the model what each inline widget needs, and `tests/personal-finance/widget.test.js` checks a generated one. The skill now ships no code.
+> - A review added rules for: any `bank.in` sender, card bills paid through CRED, money received from people, reversals that reuse a reference, foreign currency, payees shown only as a UPI ID, and names that look like keywords (Saloni, Uberoi). Fixtures grew from 13 to 21 alerts, 16 rows, ₹2,348.50 spent.
+> - Tasks 1 to 3 are done. Task 4 (real mailbox, real chat, a non-Claude model) is open.
+
 ## Spec
 
 From the user:

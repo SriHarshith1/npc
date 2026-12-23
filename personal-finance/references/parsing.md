@@ -11,22 +11,21 @@ A JSON array of:
 ```
 
 - `id`: the bank reference number (UPI, UTR, RRN). If there is none, the message id.
-- `amount`: a plain number in rupees, no commas.
+- `amount`: a plain number in rupees, no commas, never a string.
+- `date`: always `YYYY-MM-DD`.
 - `dir`: `out` for money spent or sent, `in` for money received.
 - `raw`: the payee exactly as the bank wrote it. `name`: the real merchant, in normal capitals.
 - `account`: bank and last 4 digits.
-- `category`: Food, Groceries, Movies, Travel, Shopping, Bills, Subscriptions, Health or Other. Outside spending: Transfer, Income, Refund, Review.
+- `category`: one of these, spelled exactly: Food, Groceries, Movies, Travel, Shopping, Bills, Subscriptions, Health or Other. Outside spending: Transfer, Income, Refund, Review.
 
 ## 1. Is it from a bank?
 
 The part of the sender address after `@` must be one of these domains, or end with a dot followed by one of them. `alerts.hdfcbank.net` passes. `hdfcbank.net.example.com` fails: drop it.
 
-- HDFC: hdfcbank.bank.in, hdfcbank.net, hdfcbank.com, hdfc.bank.in
-- ICICI: icicibank.com, icici.bank.in
-- Axis: axisbank.com, axis.bank.in
-- SBI: sbi.co.in, sbi.bank.in, sbicard.com
-- Kotak: kotak.com, kotak.bank.in
-- Others: yesbank.in, indusind.com, federalbank.co.in, idfcfirstbank.com, bankofbaroda.co.in, aubank.in, canarabank.com, americanexpress.com, aexp.com, hsbc.co.in, sc.com, rblbank.com, unionbankofindia.bank.in
+- Any Indian bank: **bank.in**. Only registered banks can use it, so `idfcfirst.bank.in` passes.
+- Older domains: hdfcbank.net, hdfcbank.com, icicibank.com, axisbank.com, sbi.co.in, sbicard.com, kotak.com, yesbank.in, indusind.com, federalbank.co.in, idfcfirstbank.com, bankofbaroda.co.in, aubank.in, canarabank.com, americanexpress.com, aexp.com, hsbc.co.in, sc.com, rblbank.com
+
+Take the bank's name for `account` from the domain or the alert.
 
 ## 2. Did money move?
 
@@ -36,14 +35,17 @@ Keep debits, card spends, credits and refunds. Drop OTPs, declined or failed pay
 
 - **Date:** the one in the alert body, day first (`05-12-26` is 5 December 2026). Use the email date only if the body has none.
 - **Payee:** the name after the UPI ID. Without a UPI ID, the name after "at", "to" or "from".
-- **Unreadable payee:** "you", "your account" and bare UPI IDs are not payees. If nothing else is left, set `raw` to `""`, `name` to `Unknown` and `category` to `Review`. Keep the row.
-- **Money in:** a refund or reversal is `Refund`. Any other credit is `Income`.
-- **Own money:** transfers between the user's own accounts are `Transfer`. So are card bill payments, named `Card bill payment`.
+- **Only a UPI ID, no name:** put the UPI ID in `raw` and try the merchant rules on the part before `@`. `swiggy@bank` is Swiggy. If nothing matches, `name` is `Unknown` and `category` is `Review`.
+- **No payee at all:** "you" and "your account" are not payees. Set `raw` to `""`, `name` to `Unknown` and `category` to `Review`. Keep the row.
+- **Own money:** transfers between the user's own accounts are `Transfer`. So is paying a credit card bill, from either side, named `Card bill payment`. This includes a bill payment app or BBPS when the alert mentions a card.
+- **Money in:** the first that fits. A refund or reversal is `Refund`. A card bill payment, the user's own account or a person is `Transfer`. Anything else is `Income`.
+- **Other currencies:** use the rupee amount if the alert gives one. If not, leave it out of the rows and report it separately, such as "USD 20.00 at OpenAI, not in the total". Never convert it or copy the number as rupees.
 - **Everything else:** name and category come from the merchant rules.
 
 ## 4. Count each payment once
 
-- Same reference number: the same payment. Keep one row.
+- Same reference number and same direction: the same payment. Keep one row.
+- A refund or reversal is never a duplicate of the payment it returns, even with the same reference number. Keep both.
 - Different reference numbers: different payments. Keep both, even when payee, amount and day all match.
 - No reference number: treat as the same payment only if amount, payee, account and minute all match.
 

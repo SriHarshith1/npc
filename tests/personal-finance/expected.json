@@ -7,5 +7,12 @@
   {"id": "100000000008", "date": "2026-12-08", "amount": 500, "dir": "out", "raw": "ASHA KULKARNI", "name": "Asha Kulkarni", "category": "Transfer", "account": "HDFC 1234"},
   {"id": "100000000010", "date": "2026-12-09", "amount": 350, "dir": "in", "raw": "SWIGGY", "name": "Swiggy", "category": "Refund", "account": "HDFC 1234"},
   {"id": "m11", "date": "2026-12-09", "amount": 1249.5, "dir": "out", "raw": "BLINKIT", "name": "Blinkit", "category": "Groceries", "account": "HDFC 5678"},
-  {"id": "100000000013", "date": "2026-12-10", "amount": 4000, "dir": "out", "raw": "credit card bill payment", "name": "Card bill payment", "category": "Transfer", "account": "HDFC 1234"}
+  {"id": "100000000013", "date": "2026-12-10", "amount": 4000, "dir": "out", "raw": "credit card bill payment", "name": "Card bill payment", "category": "Transfer", "account": "HDFC 1234"},
+  {"id": "100000000014", "date": "2026-12-11", "amount": 150, "dir": "out", "raw": "RAPIDO", "name": "Rapido", "category": "Travel", "account": "IDFC FIRST 9012"},
+  {"id": "100000000015", "date": "2026-12-11", "amount": 2000, "dir": "out", "raw": "DREAMPLUG PAYTECH SOLUTIONS", "name": "Card bill payment", "category": "Transfer", "account": "HDFC 1234"},
+  {"id": "100000000016", "date": "2026-12-11", "amount": 300, "dir": "in", "raw": "RAVI MENON", "name": "Ravi Menon", "category": "Transfer", "account": "HDFC 1234"},
+  {"id": "100000000014", "date": "2026-12-11", "amount": 150, "dir": "in", "raw": "RAPIDO", "name": "Rapido", "category": "Refund", "account": "IDFC FIRST 9012"},
+  {"id": "100000000018", "date": "2026-12-11", "amount": 60, "dir": "out", "raw": "SALONI SHARMA", "name": "Saloni Sharma", "category": "Transfer", "account": "HDFC 1234"},
+  {"id": "100000000019", "date": "2026-12-12", "amount": 410, "dir": "out", "raw": "SWIGGY INSTAMART", "name": "Swiggy Instamart", "category": "Groceries", "account": "HDFC 1234"},
+  {"id": "100000000021", "date": "2026-12-12", "amount": 220, "dir": "out", "raw": "swiggy@bank", "name": "Swiggy", "category": "Food", "account": "HDFC 1234"}
 ]

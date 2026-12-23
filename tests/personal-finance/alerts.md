@@ -92,3 +92,59 @@ Date: 2026-12-10 08:00 IST
 Message id: m13
 
 Dear Customer, Rs.4,000.00 has been debited from account 1234 towards credit card bill payment on 10-12-26. Reference number 100000000013.
+
+## Alert 14
+From: noreply@idfcfirst.bank.in
+Date: 2026-12-11 08:10 IST
+Message id: m14
+
+Dear Customer, Rs.150.00 has been debited from account 9012 to VPA rides@bank RAPIDO on 11-12-26. Your UPI transaction reference number is 100000000014.
+
+## Alert 15
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-11 09:00 IST
+Message id: m15
+
+Dear Customer, Rs.2,000.00 has been debited from account 1234 to VPA cred@bank DREAMPLUG PAYTECH SOLUTIONS on 11-12-26. Your UPI transaction reference number is 100000000015.
+
+## Alert 16
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-11 12:30 IST
+Message id: m16
+
+Dear Customer, Rs.300.00 has been credited to account 1234 by VPA ravi@bank RAVI MENON on 11-12-26. Your UPI transaction reference number is 100000000016.
+
+## Alert 17
+From: noreply@idfcfirst.bank.in
+Date: 2026-12-11 14:00 IST
+Message id: m17
+
+Dear Customer, your UPI payment of Rs.150.00 to RAPIDO has been reversed and credited to account 9012 on 11-12-26. Your UPI transaction reference number is 100000000014.
+
+## Alert 18
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-11 19:20 IST
+Message id: m18
+
+Dear Customer, Rs.60.00 has been debited from account 1234 to VPA saloni@bank SALONI SHARMA on 11-12-26. Your UPI transaction reference number is 100000000018.
+
+## Alert 19
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-12 10:05 IST
+Message id: m19
+
+Dear Customer, Rs.410.00 has been debited from account 1234 to VPA instamart@bank SWIGGY INSTAMART on 12-12-26. Your UPI transaction reference number is 100000000019.
+
+## Alert 20
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-12 11:00 IST
+Message id: m20
+
+Dear Customer, USD 20.00 has been spent on your HDFC Bank credit card ending 5678 at OPENAI on 12-12-26.
+
+## Alert 21
+From: alerts@hdfcbank.bank.in
+Date: 2026-12-12 20:45 IST
+Message id: m21
+
+Dear Customer, Rs.220.00 has been debited from account 1234 to VPA swiggy@bank on 12-12-26. Your UPI transaction reference number is 100000000021.

@@ -1,6 +1,6 @@
 ---
 name: personal-finance
-description: Reads bank and UPI alert emails, works out who each payment really went to, sorts spending into categories and shows it as an interactive page. Use when the user asks where their money went, how much they spent on something or somewhere, to search transactions, what an unfamiliar merchant on a statement is, or tells you what a merchant really is ("Tobox Ventures is GoKhana").
+description: Reads bank and UPI alert emails, works out who each payment really went to, sorts spending into categories and shows it as an interactive view inside the chat. Use when the user asks where their money went, how much they spent on something or somewhere, to search transactions, what an unfamiliar merchant on a statement is, or tells you what a merchant really is ("Tobox Ventures is GoKhana").
 ---
 
 # Personal finance
@@ -60,28 +60,35 @@ tobox ventures | GoKhana | Food
 
 Apply a correction straight away to every payment you have already listed.
 
-## 5. Show it
+## 5. Show it in the chat
 
-- **An overview** ("where did my money go?"): copy `assets/view.html`, put the rows between `/*ROWS*/` and `/*END*/`, and show it as an interactive page. Write every `<` inside a string as `\u003c`. Change nothing else.
-- **A narrow question** ("how much on GoKhana?"): the smallest view that answers it, such as one figure with a short list, or one chart. Build it to fit the question.
-- **No way to show a page:** a Markdown table by category, then the largest payments.
+Draw the answer inside the conversation, as generative UI. Do not make a file, an artifact or a separate page unless the user asks for one.
 
-The page adds up the totals itself. When you state a total in words, get it from a code tool. If you have none, add it up carefully and say you did it by hand. Spending leaves out Transfer, Income, Refund and Review.
+Use the app's inline widget tool. If it has design guidance, read that first. Follow `references/views.md` for what each view needs, and build the smallest one that answers the question:
 
-Pages hold private data. Keep them private: never publish or share one publicly.
+- **"Where did my money go?"**: the overview, with totals, a bar per category, search and the list.
+- **"How much on GoKhana?"**: one figure and its payments.
+- **"Is food going up?"**: one chart over time.
+- **"What needs review?"**: a card per payment, with category buttons.
+
+When the user corrects something or asks a follow-up, draw an updated view from the same rows. Do not read the mail again.
+
+**No inline widgets?** Answer in the chat with a Markdown table by category, then the largest payments. Get totals from a code tool. If there is none, add them up carefully and say you did it by hand.
+
+Spending leaves out Transfer, Income, Refund and Review. The rows are private: never publish them, and never write them to a project folder.
 
 ## 6. Finish
 
 Say at most three things after the view:
 
 1. What was spent, and over which dates.
-2. Anything in Review, as one question ("What was the ₹7,800 payment on 7 December?").
+2. Anything in Review, as one question ("What was the ₹7,800 payment on 7 December?"), and any payment in another currency that is not in the total.
 3. Merchants you worked out or saved this time.
 
 ## On each app
 
-| App | Mail and drive | Small model for step 2 | Showing the page |
+| App | Mail and drive | Small model for step 2 | Showing the view |
 |---|---|---|---|
-| Claude chat | Gmail and Drive connectors | None. The user can pick Haiku for the whole chat | Artifact, or inline widget for small views |
-| Claude Code | Gmail and Drive connectors | Subagent with `model: haiku` | Private artifact, or a local HTML file |
-| Others | Any mail tool, or pasted alerts | Its own small model, if it has subagents | Canvas, or a local HTML file |
+| Claude chat | Gmail and Drive connectors | None. The user can pick Haiku for the whole chat | Inline widget (`show_widget`) |
+| Claude Code | Gmail and Drive connectors | Subagent with `model: haiku` | Inline widget if there is one, otherwise a Markdown table |
+| Others | Any mail tool, or pasted alerts | Its own small model, if it has subagents | Its own inline UI, otherwise a Markdown table |
