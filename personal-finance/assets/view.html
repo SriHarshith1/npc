@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the money went</title>
+<meta name="claude:search" content="A personal spending page built from bank alerts. It shows total spending, a bar for each category, and transfers, income, refunds and payments to review. Tap a category or search a merchant to filter the list of transactions.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131416);--ink:light-dark(#17181a,#eeefef);--mute:light-dark(#63666b,#9fa2a7);--line:light-dark(#e4e5e7,#2b2d31);--track:light-dark(#eef0f3,#202226);--bar:light-dark(#257de0,#338ced);--on:light-dark(#e8f1fc,#1a2a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:28px 16px 48px;display:grid;gap:32px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}}
+h1{font-size:16px;font-weight:500;margin:0;color:var(--mute)}
+#spend{font-size:clamp(40px,12vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:4px 0 20px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:start;border-radius:8px}
+button[aria-pressed=true]{background:var(--on)}
+:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.cat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;min-height:52px;padding:7px 8px;margin-inline:-8px;width:calc(100% + 16px)}
+.track{grid-column:1/-1;height:10px;background:var(--track);border-radius:0 4px 4px 0}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#rest{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:20px;padding-top:12px;gap:4px}
+#rest button{padding:8px;margin-inline-start:-8px}
+small{display:block;color:var(--mute);font-size:14px}
+#q{width:100%;height:48px;padding:0 14px;font-size:16px;background:var(--bg);border:1px solid var(--mute);border-radius:10px}
+#sum{color:var(--mute);margin:10px 0 0;font-size:14px}
+h2{font-size:14px;font-weight:600;margin:22px 0 2px;color:var(--mute)}
+.tx{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.tx .num{font-weight:600}.tx>:last-child{text-align:end}
+</style></head><body>
+<main>
+<section><h1 id="range"></h1><div id="spend" class="num"></div><div id="cats"></div><div id="rest"></div></section>
+<section><input id="q" type="search" placeholder="Search merchant, category or date" aria-label="Search transactions"><p id="sum" aria-live="polite"></p><div id="list"></div></section>
+</main>
+<script>{
+// Rows go between the two markers. Write every < inside a string as \u003c.
+const ROWS = /*ROWS*/[]/*END*/;
+const OUTSIDE = ['Transfer', 'Income', 'Refund', 'Review'];
+const LABEL = { Transfer: 'Transfers', Income: 'Income', Refund: 'Refunds', Review: 'To review' };
+const $ = id => document.getElementById(id);
+const paise = r => Math.round(r.amount * 100);
+const total = rows => rows.reduce((n, r) => n + paise(r), 0);
+const money = p => '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const day = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-IN', o);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let cat = '';
+
+const group = {};
+for (const r of ROWS) (group[r.category] ??= []).push(r);
+const spent = Object.keys(group).filter(c => !OUTSIDE.includes(c)).map(c => [c, total(group[c])]).sort((a, b) => b[1] - a[1]);
+const dates = ROWS.map(r => r.date).sort();
+const full = { day: 'numeric', month: 'short', year: 'numeric' };
+$('range').textContent = dates.length ? `Spent, ${day(dates[0], full)} to ${day(dates.at(-1), full)}` : 'Spent';
+$('spend').textContent = money(spent.reduce((n, c) => n + c[1], 0));
+
+const pick = (c, cls) => {
+  const b = el('button', cls);
+  b.type = 'button'; b.dataset.cat = c; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => { cat = cat === c ? '' : c; draw(); };
+  return b;
+};
+for (const [c, p] of spent) {
+  const b = pick(c, 'cat'), track = el('span', 'track'), fill = el('span', 'fill');
+  fill.style.cssText = `display:block;width:${100 * p / spent[0][1]}%`;
+  track.append(fill);
+  b.append(el('span', '', c), el('span', 'num', money(p)), track);
+  $('cats').append(b);
+}
+for (const c of OUTSIDE) {
+  const b = pick(c), n = el('span', 'num', money(total(group[c] ?? [])));
+  n.id = c.toLowerCase();
+  b.append(el('small', '', LABEL[c]), n);
+  $('rest').append(b);
+}
+
+function draw() {
+  for (const b of document.querySelectorAll('[data-cat]')) b.setAttribute('aria-pressed', b.dataset.cat === cat);
+  const q = $('q').value.trim().toLowerCase();
+  const rows = ROWS.filter(r => (!cat || r.category === cat) &&
+    [r.name, r.raw, r.category, r.account, r.date, day(r.date, { day: 'numeric', month: 'long' })].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const out = rows.filter(r => r.dir === 'out'), into = rows.filter(r => r.dir === 'in');
+  $('sum').textContent = [`${rows.length} transaction${rows.length === 1 ? '' : 's'}`, out.length && money(total(out)) + ' out', into.length && money(total(into)) + ' in'].filter(Boolean).join(', ');
+  $('list').replaceChildren();
+  if (!rows.length) $('list').append(el('p', '', 'No transactions match.'));
+  let last;
+  for (const r of rows) {
+    if (r.date !== last) $('list').append(el('h2', '', day(last = r.date, { weekday: 'long', day: 'numeric', month: 'long' })));
+    const t = el('div', 'tx'), who = el('div', '', r.name), amt = el('div');
+    if (r.raw && r.raw.toLowerCase() !== r.name.toLowerCase()) who.append(el('small', '', r.raw));
+    amt.append(el('div', 'num', (r.dir === 'in' ? '+' : '') + money(paise(r))), el('small', '', r.category));
+    t.append(who, amt);
+    $('list').append(t);
+  }
+}
+$('q').oninput = draw;
+draw();
+}</script></body></html>
